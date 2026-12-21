@@ -1,0 +1,27 @@
+name: Qualidade de Software - CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    name: Testes, cobertura e analise estatica
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter codigo do repositorio
+        uses: actions/checkout@v7
+
+      - name: Preparar Java 17 e cache Maven
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Executar testes e quality gates
+        run: mvn --batch-mode -Pgithub clean verify
