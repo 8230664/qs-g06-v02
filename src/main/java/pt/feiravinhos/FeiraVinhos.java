@@ -1,6 +1,5 @@
 package pt.feiravinhos;
 
-import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -25,6 +24,6 @@ public class FeiraVinhos {
     }
 
     public List<MovimentoFinanceiro> getMovimentos() {
-        return movimentos;
+        return List.copyOf(movimentos);
     }
 }

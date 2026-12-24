@@ -15,8 +15,9 @@ public class GestorFinanceiro {
 
     public void registarMovimento(String descricao, TipoMovimento tipo,
                                  CategoriaMovimento categoria, BigDecimal valor, LocalDate data) {
-        if (tipo == null)
+        if (tipo == null) {
             throw new IllegalArgumentException("O tipo e obrigatorio.");
+        }
         feira.adicionarMovimento(new MovimentoFinanceiro(descricao, tipo, categoria, valor, data));
     }
 
@@ -41,10 +42,8 @@ public class GestorFinanceiro {
         Objects.requireNonNull(categoria, "A categoria e obrigatoria.");
         List<MovimentoFinanceiro> encontrados = new ArrayList<>();
         for (MovimentoFinanceiro movimento : feira.getMovimentos()) {
-            if (movimento.getTipo() == tipo) {
-                if (movimento.getCategoria() == categoria) {
-                    encontrados.add(movimento);
-                }
+            if (movimento.getTipo() == tipo && movimento.getCategoria() == categoria) {
+                encontrados.add(movimento);
             }
         }
         return encontrados;
@@ -54,10 +53,10 @@ public class GestorFinanceiro {
         if (termo == null) {
             throw new IllegalArgumentException("O termo e obrigatorio.");
         }
-        termo = termo.trim().toLowerCase(java.util.Locale.ROOT);
+        String termoNormalizado = termo.trim().toLowerCase(java.util.Locale.ROOT);
         List<MovimentoFinanceiro> encontrados = new ArrayList<>();
         for (MovimentoFinanceiro movimento : feira.getMovimentos()) {
-            if (movimento.getDescricao().toLowerCase(java.util.Locale.ROOT).contains(termo)) {
+            if (movimento.getDescricao().toLowerCase(java.util.Locale.ROOT).contains(termoNormalizado)) {
                 encontrados.add(movimento);
             }
         }

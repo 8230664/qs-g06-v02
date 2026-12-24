@@ -8,7 +8,7 @@ public class MovimentoFinanceiro {
     private final String descricao;
     private final TipoMovimento tipo;
     private final CategoriaMovimento categoria;
-    public BigDecimal valor;
+    private final BigDecimal valor;
     private final LocalDate data;
 
     public MovimentoFinanceiro(String descricao, TipoMovimento tipo,

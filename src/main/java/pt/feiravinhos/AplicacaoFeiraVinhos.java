@@ -2,7 +2,12 @@ package pt.feiravinhos;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.*;
+import java.util.List;
+import java.util.Locale;
+import java.util.Scanner;
+import java.util.Objects;
+
+
 
 public class AplicacaoFeiraVinhos {
     private final Scanner scanner;
@@ -26,53 +31,65 @@ public class AplicacaoFeiraVinhos {
     public void executar() {
         boolean continuar = true;
         while (continuar) {
-            System.out.println("\n============================================");
-            System.out.print(relatorio.gerar_resumo(gestor.listarTodos()));
-            System.out.println("============================================");
-            System.out.println("1. Registar receita");
-            System.out.println("2. Registar despesa");
-            System.out.println("3. Listar todos os movimentos");
-            System.out.println("4. Filtrar movimentos por tipo");
-            System.out.println("5. Consultar indicadores financeiros");
-            System.out.println("6. Simulação de Utilização (dados de exemplo)");
-            System.out.println("0. Sair");
-            System.out.print("Opção: ");
+            apresentarMenu();
+
             if (!scanner.hasNextLine()) {
                 break;
             }
+
             String opcao = scanner.nextLine().trim();
+
             try {
-                switch (opcao) {
-                    case "1":
-                        registarPeloMenu(TipoMovimento.RECEITA);
-                        break;
-                    case "2":
-                        registarPeloMenu(TipoMovimento.DESPESA);
-                        break;
-                    case "3":
-                        System.out.print(relatorio.gerarLista(gestor.listarTodos()));
-                        break;
-                    case "4":
-                        filtrarPeloMenu();
-                        break;
-                    case "5":
-                        apresentarIndicadores();
-                        break;
-                    case "6":
-                        simularUtilizacao();
-                        break;
-                    case "0":
-                        continuar = false;
-                        System.out.println("Até breve!");
-                        break;
-                    default:
-                        System.out.println("Opção não reconhecida.");
-                }
+                continuar = processarOpcao(opcao);
             } catch (IllegalArgumentException | IllegalStateException erro) {
                 System.out.println("Não foi possível concluir a operação: " + erro.getMessage());
             }
         }
     }
+    private void apresentarMenu() {
+        System.out.println("\n============================================");
+        System.out.print(relatorio.gerarResumo(gestor.listarTodos()));
+        System.out.println("============================================");
+        System.out.println("1. Registar receita");
+        System.out.println("2. Registar despesa");
+        System.out.println("3. Listar todos os movimentos");
+        System.out.println("4. Filtrar movimentos por tipo");
+        System.out.println("5. Consultar indicadores financeiros");
+        System.out.println("6. Simulação de Utilização (dados de exemplo)");
+        System.out.println("0. Sair");
+        System.out.print("Opção: ");
+    }
+
+    private boolean processarOpcao(String opcao) {
+        switch (opcao) {
+            case "1":
+                registarPeloMenu(TipoMovimento.RECEITA);
+                break;
+            case "2":
+                registarPeloMenu(TipoMovimento.DESPESA);
+                break;
+            case "3":
+                System.out.print(relatorio.gerarLista(gestor.listarTodos()));
+                break;
+            case "4":
+                filtrarPeloMenu();
+                break;
+            case "5":
+                apresentarIndicadores();
+                break;
+            case "6":
+                simularUtilizacao();
+                break;
+            case "0":
+                System.out.println("Até breve!");
+                return false;
+            default:
+                System.out.println("Opção não reconhecida.");
+        }
+        return true;
+    }
+
+
 
     private void registarPeloMenu(TipoMovimento tipo) {
         System.out.print("Descricao: ");
@@ -101,7 +118,7 @@ public class AplicacaoFeiraVinhos {
 
     private void apresentarIndicadores() {
         List<MovimentoFinanceiro> movimentos = gestor.listarTodos();
-        System.out.print(relatorio.gerar_resumo(movimentos));
+        System.out.print(relatorio.gerarResumo(movimentos));
         try {
             System.out.println("Percentagem de despesas face às receitas: "
                     + calculadora.percentagemDespesas(movimentos).toPlainString() + "%");

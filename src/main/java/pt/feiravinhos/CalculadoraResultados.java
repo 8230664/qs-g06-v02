@@ -9,22 +9,21 @@ public class CalculadoraResultados {
     public BigDecimal totalPorTipo(List<MovimentoFinanceiro> movimentos, TipoMovimento tipo) {
         Objects.requireNonNull(movimentos, "Os movimentos sao obrigatorios.");
         Objects.requireNonNull(tipo, "O tipo e obrigatorio.");
-        BigDecimal TOTAL_movimentos = BigDecimal.ZERO;
+        BigDecimal totalMovimentos = BigDecimal.ZERO;
         for (MovimentoFinanceiro movimento : movimentos) {
             Objects.requireNonNull(movimento, "Nao pode haver movimentos nulos.");
             if (movimento.getTipo() == tipo) {
-                TOTAL_movimentos = TOTAL_movimentos.add(movimento.getValor());
+                totalMovimentos = totalMovimentos.add(movimento.getValor());
             }
         }
-        return TOTAL_movimentos;
+        return totalMovimentos;
     }
 
     public BigDecimal calcularSaldo(List<MovimentoFinanceiro> movimentos) {
         Objects.requireNonNull(movimentos, "Os movimentos sao obrigatorios.");
         BigDecimal receitas = totalPorTipo(movimentos, TipoMovimento.RECEITA);
         BigDecimal despesas = totalPorTipo(movimentos, TipoMovimento.DESPESA);
-        BigDecimal saldo = receitas.subtract(despesas);
-        return saldo;
+        return receitas.subtract(despesas);
     }
 
     /**
@@ -42,8 +41,7 @@ public class CalculadoraResultados {
             }
             throw new IllegalStateException("Nao e possivel calcular a percentagem sem receitas.");
         }
-        BigDecimal resultado = despesas.multiply(new BigDecimal("100"))
+        return despesas.multiply(new BigDecimal("100"))
                 .divide(receitas, 2, RoundingMode.HALF_UP);
-        return resultado;
     }
 }
