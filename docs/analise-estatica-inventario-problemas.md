@@ -1,7 +1,7 @@
 # Inventário dos problemas de qualidade de software
 
 Este documento apresenta os problemas de qualidade identificados
-na versão v01 e as soluções propostas para a versão v02.
+na versão v01 e as soluções implementadas para a versão v02.
 
 Os problemas identificados por inspeção manual são
 explicitamente assinalados.
@@ -30,4 +30,4 @@ explicitamente assinalados.
 - Cobertura global de linhas: 22,69% (54 de 238 linhas).
 - Cobertura mínima exigida: 50%.
 
-As soluções propostas serão implementadas e validadas na versão v02.
+As soluções identificadas foram implementadas e validadas na versão v02.
