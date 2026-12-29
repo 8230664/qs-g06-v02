@@ -31,3 +31,32 @@ explicitamente assinalados.
 - Cobertura mínima exigida: 50%.
 
 As soluções identificadas foram implementadas e validadas na versão v02.
+
+
+## Reforço das regras de análise estática na V02
+
+Durante a revisão final da V02, foram ampliadas as configurações de análise estática, mantendo todas as regras inicialmente fornecidas.
+
+| Ferramenta | Regra acrescentada | Problema associado |
+|---|---|---|
+| Checkstyle | `LocalVariableName` | QS-07 |
+| Checkstyle | `MethodName` | QS-08 |
+| Checkstyle | `ConstantName` | QS-09 |
+| PMD | `UnusedPrivateMethod` | QS-10 |
+
+Estas regras foram acrescentadas após a correção dos problemas identificados na V01, com o objetivo de prevenir a sua reintrodução.
+
+A configuração final contempla cinco regras Checkstyle e duas regras PMD. A execução de `mvn -Pgithub clean verify`, realizada em 29/12/2026, confirmou os seguintes resultados:
+
+- 31 testes unitários executados com sucesso;
+- Cobertura global de linhas de 59,07%;
+- Zero violações Checkstyle;
+- Zero violações PMD;
+- BUILD SUCCESS.
+
+### Evidências da validação
+
+- [Relatório Checkstyle com regras ampliadas](Evidências/15-checkstyle-v02-regras-ampliadas.png)
+- [Relatório PMD com regras ampliadas](Evidências/16-pmd-v02-regras-ampliadas.png)
+- [Resultados dos testes unitários](Evidências/17-quality-gate-final-testes.png)
+- [Validação do Quality Gate](Evidências/17b-quality-gate-final.png)

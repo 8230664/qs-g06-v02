@@ -7,4 +7,5 @@
         Conjunto minimo de regras PMD. Os estudantes devem investigar e completar a analise.
     </description>
     <rule ref="category/java/bestpractices.xml/AvoidReassigningParameters"/>
+    <rule ref="category/java/bestpractices.xml/UnusedPrivateMethod"/>
 </ruleset>

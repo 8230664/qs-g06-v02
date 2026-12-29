@@ -8,5 +8,8 @@
     <module name="TreeWalker">
         <module name="AvoidStarImport"/>
         <module name="NeedBraces"/>
+        <module name="LocalVariableName"/>
+        <module name="MethodName"/>
+        <module name="ConstantName"/>
     </module>
 </module>
