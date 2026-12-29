@@ -1,83 +1,74 @@
-# Feira de Vinhos — Projeto de partida
+# Feira de Vinhos — V02 — Grupo 06
 
-Projeto pedagógico de **Java 17**, Maven e consola. Permite registar receitas e despesas de uma feira de vinhos, consultar movimentos e obter totais e saldo financeiro. **O código foi deliberadamente preparado com vários problemas de qualidade para um trabalho prático.** Não interpretar a presença de avisos de Checkstyle/PMD como um erro de instalação.
+Projeto desenvolvido no âmbito da unidade curricular de Qualidade de Software, utilizando Java 17, Maven e uma interface de consola.
+
+A aplicação permite registar receitas e despesas de uma feira de vinhos, consultar movimentos e obter resultados financeiros.
 
 ## Requisitos
 
-- JDK 17 (ou JDK que consiga compilar com `--release 17`).
-- Maven 3.9.x compatível com Java 17 ou a janela Maven do IntelliJ IDEA.
-- Acesso a Maven Central na primeira execução para descarregar dependências e plugins.
+- JDK 17.
+- Maven 3.9.x ou IntelliJ IDEA com suporte Maven.
+- Acesso ao Maven Central para descarregar as dependências na primeira execução.
 
-## Como abrir e usar no IntelliJ IDEA
+## Execução da aplicação
 
-1. Abrir a pasta do projeto ou o ficheiro `pom.xml` no IntelliJ.
-2. Selecionar JDK 17 na configuração do projeto.
-3. Aguardar a importação do projeto Maven e o descarregamento inicial das dependências.
+1. Abrir o projeto no IntelliJ IDEA.
+2. Selecionar o JDK 17.
+3. Importar o projeto Maven.
 4. Executar `pt.feiravinhos.AplicacaoFeiraVinhos.main()`.
-5. Escolher a opção **6 — Simulacao de Utilizacao**. A aplicação regista quatro movimentos de exemplo, apresenta os movimentos e calcula as receitas, despesas e saldo.
-6. Voltar ao menu principal: o **resumo financeiro é apresentado no topo e reflete sempre os movimentos existentes**.
+5. Selecionar a opção 6 — Simulação de Utilização, para executar o cenário de exemplo.
 
-A simulação só acrescenta movimentos na **primeira** execução; se for selecionada de novo, não duplica os exemplos. Se tiverem sido criados outros movimentos anteriormente, os resultados incluirão também esses movimentos.
+Na ausência de outros movimentos, a simulação apresenta receitas de 850,00 EUR, despesas de 300,00 EUR e um saldo de 550,00 EUR.
 
-Os quatro movimentos de exemplo totalizam **850,00 EUR** de receitas e **300,00 EUR** de despesas, com saldo de **550,00 EUR** (na ausência de outros movimentos).
+A repetição da simulação não duplica os movimentos de exemplo.
 
-## Maven — comandos essenciais
+## Comandos Maven
 
-A janela **Maven > Lifecycle** do IntelliJ permite executar `clean`, `compile`, `test`, `package` e `verify`. É também possível escrever na consola:
+| Comando | Finalidade |
+|---|---|
+| `mvn test` | Executar os testes unitários. |
+| `mvn clean verify` | Executar os testes e gerar os relatórios de qualidade. |
+| `mvn checkstyle:checkstyle` | Gerar o relatório Checkstyle. |
+| `mvn pmd:pmd` | Gerar o relatório PMD. |
+| `mvn -Pgithub clean verify` | Executar os testes e aplicar os controlos de qualidade. |
 
-```bash
-mvn clean verify
-```
+## Relatórios
 
-Comandos úteis para análises individuais:
-
-```bash
-mvn test
-mvn checkstyle:checkstyle
-mvn pmd:pmd
-mvn jacoco:report
-```
-
-**Nota:** `jacoco:report` necessita de dados de execução dos testes, que são normalmente obtidos após `mvn test` na mesma árvore de construção. A forma mais simples de gerar a cobertura e os relatórios é executar `mvn clean verify`.
-
-Os relatórios deverão surgir, em função dos objetivos executados e da versão do plugin, em locais como:
-
-- Testes JUnit/Surefire: `target/surefire-reports/`
+- JUnit/Surefire: `target/surefire-reports/`
 - JaCoCo: `target/site/jacoco/index.html`
-- Checkstyle: `target/checkstyle-result.xml` e/ou `target/site/checkstyle.html`
-- PMD: `target/pmd.xml` e/ou `target/site/pmd.html`
+- Checkstyle: `target/reports/checkstyle.html`
+- PMD: `target/reports/pmd.html`
 
-O `pom.xml` já aponta para os ficheiros de regras:
+## Resultados de qualidade da V02
 
-- `config/checkstyle.xml`
-- `config/pmd-ruleset.xml`
+| Indicador | Resultado |
+|---|---:|
+| Problemas identificados na V01 e corrigidos | 14 |
+| Testes unitários executados com sucesso | 31 |
+| Cobertura global de linhas | 59,07% |
+| Regras Checkstyle configuradas | 5 |
+| Violações Checkstyle | 0 |
+| Regras PMD configuradas | 2 |
+| Violações PMD | 0 |
+| Pipeline GitHub Actions | Sucesso |
 
-**Importante:** O projeto inicial contém problemas de qualidade introduzidos intencionalmente. O `pom.xml` está preparado para permitir a execução local dos testes unitários e a geração dos relatórios JaCoCo, Checkstyle e PMD.
+## Integração contínua
 
-O `pom.xml` inclui também um perfil Maven denominado `github`, que ativa os controlos de qualidade exigidos no TP.
-
-Para executar os testes e gerar os relatórios localmente, sem ativar estes controlos adicionais, utilize:
-
-`mvn clean verify`
-
-Para executar os testes e aplicar também os controlos de qualidade, utilize:
-
-`mvn -Pgithub clean verify`
-
-Quando o perfil `github` está ativo, a construção deve falhar se algum teste unitário falhar, se a cobertura global de linhas do código de produção for inferior a 50% ou se forem detetadas violações das regras Checkstyle e PMD configuradas.
-
-É normal que a versão inicial do projeto não cumpra todos estes critérios, pois contém poucos testes unitários e problemas de qualidade propositadamente introduzidos.
-
-Durante a realização do TP, o grupo deverá criar e configurar o pipeline GitHub Actions no ficheiro `.github/workflows/ci.yml`, de modo a executar os controlos através do perfil `github`.
-
-O pipeline deve executar o comando:
+O pipeline GitHub Actions encontra-se configurado no ficheiro `.github/workflows/ci.yml` e executa o comando:
 
 `mvn --batch-mode -Pgithub clean verify`
 
-## Código e testes
+O pipeline termina com falha caso existam testes falhados, cobertura global de linhas inferior a 50% ou violações das regras Checkstyle e PMD configuradas.
 
-- Código de produção: `src/main/java/pt/feiravinhos/`
-- Testes de exemplo: `src/test/java/pt/feiravinhos/`
-- Os alunos deverão desenvolver testes unitários para os diferentes comportamentos da aplicação, de modo a atingir a cobertura global mínima de 50% exigida no enunciado.
+## Organização do projeto
 
-Este projeto é uma base pedagógica de partida; a V2 será elaborada pelos estudantes.
+- `src/main/java/` — Código de produção.
+- `src/test/java/` — Testes unitários.
+- `config/` — Configurações de análise estática.
+- `docs/` — Artefactos de qualidade de software e evidências.
+- `.github/workflows/` — Configuração da integração contínua.
+
+## Repositórios
+
+- V01: https://github.com/8230664/qs-g06-v01
+- V02: https://github.com/8230664/qs-g06-v02

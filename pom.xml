@@ -7,7 +7,7 @@
     <artifactId>feira-vinhos</artifactId>
     <version>1.0.0</version>
     <name>Feira de Vinhos - TP de Qualidade de Software</name>
-    <description>Projeto Java 17 de consola, com defeitos de qualidade intencionais.</description>
+    <description>Projeto Java 17 de consola para a gestão financeira de uma feira de vinhos.</description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
