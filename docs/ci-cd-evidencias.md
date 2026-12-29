@@ -20,8 +20,8 @@ O pipeline aplica os seguintes controlos de qualidade:
 |---|---|
 | JUnit | Execução dos testes unitários. |
 | JaCoCo | Verificação da cobertura global mínima de 50% das linhas do código de produção. |
-| Checkstyle | Verificação do cumprimento das regras de estilo de código configuradas. |
-| PMD | Deteção de violações das regras de análise estática configuradas. |
+| Checkstyle | Verificação do cumprimento das cinco regras de estilo de código configuradas em `config/checkstyle.xml`. |
+| PMD | Deteção de violações das duas regras de análise estática configuradas em `config/pmd-ruleset.xml`. |
 
 O pipeline termina com falha caso algum dos critérios de qualidade não seja cumprido.
 
@@ -38,6 +38,11 @@ O pipeline termina com falha caso algum dos critérios de qualidade não seja cu
 
 ## 4. Evidência de execução
 
-A imagem seguinte apresenta uma execução bem-sucedida do pipeline no GitHub Actions.
+A imagem seguinte apresenta a execução n.º 14 do pipeline no GitHub Actions, realizada em 29/12/2026, após a ampliação das regras de análise estática.
 
+- Pipeline: Qualidade de Software - CI.
+- Commit: `478306a`.
+- Branch: `main`.
+- Resultado: Success.
+- Duração total: 30 segundos.
 ![Execução bem-sucedida do pipeline GitHub Actions da V02](ci-cd-pipeline-sucesso.png)
